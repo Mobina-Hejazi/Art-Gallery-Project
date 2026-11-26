@@ -36,6 +36,13 @@ Each post is clipped onto a page of the book, with its comments on the facing pa
 |---|---|
 | ![Gallery book in English](docs/screenshots/gallery-en.jpg) | ![Gallery book in Persian](docs/screenshots/gallery-fa.jpg) |
 
+### Explore
+Visitors can flip through everyone's artwork without an account, with each piece labeled with its title and artist.
+
+| Mid page-turn | Pages 9–10 |
+|---|---|
+| ![Explore book while a page is turning](docs/screenshots/explore-pages-5-6.webp) | ![Explore book open at pages 9 and 10](docs/screenshots/explore-pages-9-10.webp) |
+
 ### Living sign-up canvas
 The background fills itself with random colors, spreading out from a random starting point.
 
