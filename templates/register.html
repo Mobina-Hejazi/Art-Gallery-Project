@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "author" content = "Arshak Khoshnevis & Mobina Hejazi">
+    <meta name = "description" content = "Art Gallery">
+    <link rel = "icon" href = "/static/logo.jpg" height = "200" width = "200" type = "image/x-icon">
+    <title>{{ _('Register') }}</title>
+
+    <link rel = "stylesheet" href = "/static/register.css" type = "text/css">
+
+</head>
+
+<body>
+    <!-- background -->
+
+
+    <div id = "container">
+        <canvas id = "canvas"></canvas>
+
+        <header>
+            <nav>
+                <ul class="list">
+                    {% if 'username' not in session %}
+                        <li><a href = " {{ url_for('home') }}">{{ _('Home') }}</a></li>
+                        <li><a href = " {{ url_for('login') }}">{{ _('Sign In') }}</a></li>
+                    {% else %}
+                        <li><a href = " {{ url_for('logout') }}">{{ _('Log Out') }}</a></li>
+                    {% endif %}
+                        <li><a href = " {{ url_for('explore') }}">{{ _('Explore') }}</a></li>
+                    {% if 'username' in session %}
+                        <li><a href = " {{ url_for('page', username = session['username']) }}">{{ _('Profile Page') }}</a></li>
+                    {% endif %}
+                </ul>
+                <div class = "lng"><a href = "{{ url_for('set_lang', current = get_locale(), page = 'register' )}}">{{ lng }}</a></div>
+            </nav>
+        </header>
+
+        <!-- login  -->
+        <div class = "wrapper">
+            <form action = "/register-post" method = "post">
+                <h1>{{ _('Sign Up') }}</h1>
+
+                <div class = "input-box">
+                    <input type = "text" name = "username" id = "username" placeholder = "{{ _('Enter your username') }}" autocomplete = "on" dir = "{{ dir }}">
+                    <i class='bx bxs-user'></i>
+                </div>
+                
+                <span class="input-box-2">
+                    <div class = "input-box">
+                        <input type = "password" name = "password" id = "password" placeholder = "{{ _('Enter your password') }}" required dir = "{{ dir }}">
+                        <i class='bx bxs-lock-alt' ></i>
+                    </div>
+                </span>
+
+                <span class="input-box-2">
+                    <div class = "input-box">
+                        <input type = "password" name = "confirm" id = "confirm" placeholder = "{{ _('Confirm your password') }}" required dir = "{{ dir }}">
+                        <i class='bx bxs-lock-alt' ></i>
+                    </div>
+                </span>
+
+                {% if dir == "ltr" %}
+                    <div class = "remember-forget_r">
+                        <button type = "button" id = "show" name = "show" onclick="showPass()">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAvhJREFUWEftl1moT1EUxn83yVRKiCIRMuSRyANKRMr4gAciUgilFBEK8WAIZcgUClHGB5nyhDwYSikyDw94Mpf5fFrn326399nneLrlv+t07z17rbW/861vf3vfBhrZaGhkeKgDSnWkztB/xVBroJs9Xe3LnwFPgSfAxxQbofmqGhoAjLOnX2LBe8Bpe26XBVcWkBg4BgwsW9iLuwZMBV6m8ssAmg9sBJp7xT4D14E3wGub6wR0AAYDrbz4L8BCYF8RqCJATYDd2VfN8gqcyHRzELgEfIsUb5aBHQnMBsZ6MduBRcDvKhoSmHPAaCfpqhWSNqqM/sBWYy3POw5MCYGKMbQfmGnZP7O2zAX2RFAMByT298bao0Cc1hErm6F2XG0AlvmxIUDTgEMWKFonAGcCi7QEjtiOc6elkQXA10DODOCA834UcMGN8wFpEXlJewtaAayLMKMtLQsIDYGSfkJjmwHW3EOgD/ArD/QBrc76usomHwB93WCnutp0OSGknkCofS2AF0A7y5/jysEFpN/fAW0tcHIGSOILjaXA+gSgeZkF7IzESJM7bO4V0CUXuA9InpK3azpwuETBGK4iQK6W3gIdQ4BUeDmw1lYQrd2BH4EV9T7UDjc01rKmdtZ1tuAlZrx///Q1JDfWQnJcjTWZhlZGKNgbMM08tEjUm4DFFvgcEPDvMVHrvbvt9fck4GQAlMQp1/WdvGjbSwZy+XxMBE65tWPGKK9QnzVSxtgDGGGxF7MPehwAHzLGLQ5TtZQYIPVZxYc5xa/Y4Xg/puLIex0dYnKQMy+jFTs1/ylqWT4nkzwPDPEWOmpOLh8KCV7h0qLOQbVzjJd/1mQQzE1dP3SFkHh1EPrjA3AD0LbV9UOsavvq0fVDGvPHLnPp2IeU/r9saLaQivWu2K48/GZmurpX3UrlpxjyN4B0MN7OsF6J4nftUJZe7qSAlNFQqkYbQFfb/NHNQJd7Hc76+SlVIDRfhaF/qV85pw4oRVmdoTpDKQZS838AdIGHJQ24WkQAAAAASUVORK5CYII="/>
+                        </button>
+                    </div>
+                {% else %}
+                    <div class = "remember-forget_l">
+                        <button type = "button" id = "show" name = "show" onclick="showPass()">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAvhJREFUWEftl1moT1EUxn83yVRKiCIRMuSRyANKRMr4gAciUgilFBEK8WAIZcgUClHGB5nyhDwYSikyDw94Mpf5fFrn326399nneLrlv+t07z17rbW/861vf3vfBhrZaGhkeKgDSnWkztB/xVBroJs9Xe3LnwFPgSfAxxQbofmqGhoAjLOnX2LBe8Bpe26XBVcWkBg4BgwsW9iLuwZMBV6m8ssAmg9sBJp7xT4D14E3wGub6wR0AAYDrbz4L8BCYF8RqCJATYDd2VfN8gqcyHRzELgEfIsUb5aBHQnMBsZ6MduBRcDvKhoSmHPAaCfpqhWSNqqM/sBWYy3POw5MCYGKMbQfmGnZP7O2zAX2RFAMByT298bao0Cc1hErm6F2XG0AlvmxIUDTgEMWKFonAGcCi7QEjtiOc6elkQXA10DODOCA834UcMGN8wFpEXlJewtaAayLMKMtLQsIDYGSfkJjmwHW3EOgD/ArD/QBrc76usomHwB93WCnutp0OSGknkCofS2AF0A7y5/jysEFpN/fAW0tcHIGSOILjaXA+gSgeZkF7IzESJM7bO4V0CUXuA9InpK3azpwuETBGK4iQK6W3gIdQ4BUeDmw1lYQrd2BH4EV9T7UDjc01rKmdtZ1tuAlZrx///Q1JDfWQnJcjTWZhlZGKNgbMM08tEjUm4DFFvgcEPDvMVHrvbvt9fck4GQAlMQp1/WdvGjbSwZy+XxMBE65tWPGKK9QnzVSxtgDGGGxF7MPehwAHzLGLQ5TtZQYIPVZxYc5xa/Y4Xg/puLIex0dYnKQMy+jFTs1/ylqWT4nkzwPDPEWOmpOLh8KCV7h0qLOQbVzjJd/1mQQzE1dP3SFkHh1EPrjA3AD0LbV9UOsavvq0fVDGvPHLnPp2IeU/r9saLaQivWu2K48/GZmurpX3UrlpxjyN4B0MN7OsF6J4nftUJZe7qSAlNFQqkYbQFfb/NHNQJd7Hc76+SlVIDRfhaF/qV85pw4oRVmdoTpDKQZS838AdIGHJQ24WkQAAAAASUVORK5CYII="/>
+                        </button>
+                    </div>
+                {% endif %}
+
+                <button type = "submit" class = "btn">{{ _('Register') }}</button>
+            </form>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for msg in messages %}
+                        <h3>{{ _(msg) }}</h3>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+        </div>
+
+
+    <script type = "text/javascript">
+        var can = document.getElementById("canvas");
+        var ctx = can.getContext("2d");
+        var xl = 216
+        var yl = 216
+        var w = 36
+        var size = Math.min(window.innerHeight, window.innerWidth)/yl; //Math.floor(window.innerHeight/l)
+        can.width = size * xl;
+        can.height = size * yl;
+        can.style.background = "rgb(33,33,33)";
+        console.log(can.width)
+        var sources = 1;
+        var col = []
+        var av = []
+        var full = []
+        var grid = []
+        var points = []
+        function init() {
+        for(var x = 0; x < xl; x++) {
+        grid.push([])
+        for(var y = 0; y < yl; y++) {
+        grid[x].push({r:0,g:0,b:0,a:0,x:x,y:y})
+        }
+        }
+        for(var R = 0; R < w; R++) {
+        col.push([])
+        for(var G = 0; G < w; G++) {
+        col[R].push([])
+        for(var B = 0; B < w; B++) {
+        col[R][G].push({r:R/(w-1)*255,g:G/(w-1)*255,b:B/(w-1)*255,x:R,y:G,z:B})
+        }}}
+        for(var i = 0; i < sources; i++) {
+        points.push({x:Math.floor(Math.random()*xl),y:Math.floor(Math.random()*yl)}) 
+        }
+        for(var i = 0; i < points.length; i++) {
+        var x = points[i].x
+        //Math.floor(Math.random()*l)
+        var y = points[i].y
+        //Math.floor(Math.random()*l)
+        var r = Math.floor(Math.random()*w)
+        var g = Math.floor(Math.random()*w)
+        var b = Math.floor(Math.random()*w)
+        grid[x][y] = {r:col[r][g][b].r,g:col[r][g][b].g,b:col[r][g][b].b,a:1,x:x,y:y}
+        full.push(grid[x][y])
+        col[r][g].splice(b,1)
+        if(col[r][g].length == 0) {
+        col[r].splice(g,1)  
+        }
+        if(col[r].length == 0) {
+        col.splice(r,1)
+        }
+        if(x !== 0 && !av.includes(grid[x-1][y]) && grid[x-1][y].a == 0) {
+        av.push(grid[x-1][y])
+        }
+        if(y !== 0 && !av.includes([x][y-1]) && grid[x][y-1].a == 0) {
+        av.push(grid[x][y-1])
+        }
+        if(x !== xl-1 && !av.includes(grid[x+1][y]) && grid[x+1][y].a == 0) {
+        av.push(grid[x+1][y])
+        }
+        if(y !== yl-1 && !av.includes(grid[x][y+1]) && grid[x][y+1].a == 0) {
+        av.push(grid[x][y+1])
+        }
+        ctx.fillStyle="rgb(" + grid[x][y].r + "," + grid[x][y].g + "," + grid[x][y].b + ")"
+        ctx.fillRect(grid[x][y].x*size,grid[x][y].y*size,size,size)
+        }
+        ctx.strokeStyle = "grey"
+        ctx.strokeRect(0,0,size*xl,size*yl)
+        }
+        function count() {
+        var c = 0
+        for(var R = 0; R < col.length; R++) {
+        for(var G = 0; G < col[R].length; G++) {
+        for(var B = 0; B < col[R][G].length; B++) {
+        c++
+        }}}
+        console.log(c)
+        }
+        function coldis(r,g,b,r2,g2,b2) {
+        return (((r-r2)**2)+((g-g2)**2)+((b-b2)**2))
+        }
+        function draw2()  {
+        if(col.length > 0 && av.length > 0) {
+        requestAnimationFrame(draw2)
+        }
+        for(var i = 0; i < 60; i++) {
+        if(av.length == 0) break;
+        var ind = Math.floor(Math.random()*av.length)
+        var ch = av[ind]
+        var cc;
+        var avg = {r:0,g:0,b:0}
+        var n = 0;
+        if(ch.x !== xl-1) {
+        if(grid[ch.x+1][ch.y].a !== 0) {
+        avg.r += grid[ch.x+1][ch.y].r
+        avg.g += grid[ch.x+1][ch.y].g
+        avg.b += grid[ch.x+1][ch.y].b
+        n++
+        }}
+        if(ch.x !== 0) {
+        if(grid[ch.x-1][ch.y].a !== 0) {
+        avg.r += grid[ch.x-1][ch.y].r
+        avg.g += grid[ch.x-1][ch.y].g
+        avg.b += grid[ch.x-1][ch.y].b
+        n++
+        }}
+        if(ch.y !== yl-1) {
+        if(grid[ch.x][ch.y+1].a !== 0) {
+        avg.r += grid[ch.x][ch.y+1].r
+        avg.g += grid[ch.x][ch.y+1].g
+        avg.b += grid[ch.x][ch.y+1].b
+        n++
+        }}
+        if(ch.y !== 0) {
+        if(grid[ch.x][ch.y-1].a !== 0) {
+        avg.r += grid[ch.x][ch.y-1].r
+        avg.g += grid[ch.x][ch.y-1].g
+        avg.b += grid[ch.x][ch.y-1].b
+        n++
+        }}
+        avg.r /= n
+        avg.g /= n
+        avg.b /= n
+        var rec = Infinity
+        var pos = []
+        for(var R = 0; R < col.length; R++) {
+        for(var G = 0; G < col[R].length; G++) {
+        for(var B = 0; B < col[R][G].length; B++) {
+        col[R][G][B].x = R
+        col[R][G][B].y = G
+        col[R][G][B].z = B
+        var mag = coldis(avg.r,avg.g,avg.b,col[R][G][B].r,col[R][G][B].g,col[R][G][B].b)
+        if(mag > rec)continue;
+        if(mag < rec) {
+        rec = mag
+        pos = [col[R][G][B]]
+        } else if(mag == rec) {
+        pos.push(col[R][G][B])
+        }
+        }}}
+        cc = pos[Math.floor(Math.random()*pos.length)]
+        grid[ch.x][ch.y].r = cc.r
+        grid[ch.x][ch.y].g = cc.g
+        grid[ch.x][ch.y].b = cc.b
+        grid[ch.x][ch.y].a = 1
+        av.splice(ind,1)
+        if(ch.x !== 0) {
+        if(!av.includes(grid[ch.x-1][ch.y]) && grid[ch.x-1][ch.y].a == 0) {
+        av.push(grid[ch.x-1][ch.y])
+        }}
+        if(ch.y !== 0) {
+        if(!av.includes(grid[ch.x][ch.y-1]) && grid[ch.x][ch.y-1].a == 0) {
+        av.push(grid[ch.x][ch.y-1])
+        }}
+        if(ch.x !== xl-1) {
+        if(!av.includes(grid[ch.x+1][ch.y]) && grid[ch.x+1][ch.y].a == 0) {
+        av.push(grid[ch.x+1][ch.y])
+        }}
+        if(ch.y !== yl-1) {
+        if(!av.includes(grid[ch.x][ch.y+1]) && grid[ch.x][ch.y+1].a == 0) {
+        av.push(grid[ch.x][ch.y+1])
+        }}
+        full.push(ch)
+        ctx.fillStyle="rgb(" + cc.r + "," + cc.g + "," + cc.b + ")"
+        ctx.fillRect(ch.x*size,ch.y*size,Math.ceil(size),Math.ceil(size))
+        col[cc.x][cc.y].splice(cc.z,1)
+        if(col[cc.x][cc.y].length == 0) {
+        col[cc.x].splice(cc.y,1)  
+        }
+        if(col[cc.x].length == 0) {
+        col.splice(cc.x,1)
+        }
+        }
+        }
+        init()
+        draw2()
+
+        // login
+        function showPass() {
+            var x = document.getElementById("password");
+            var y = document.getElementById("confirm");
+            if(x.type === "text") {
+                x.type = "password";
+                y.type = "password";
+            }
+            else {
+                x.type = "text";
+                y.type = "text";
+            }
+        }
+
+
+        // menu
+
+        const btn = document.querySelector(".btn");
+        
+
+        btn.addEventListener("click",()=>{
+       
+            document.body.classList.toggle("active")
+        })
+    </script>
+</body> 
+
+</html>

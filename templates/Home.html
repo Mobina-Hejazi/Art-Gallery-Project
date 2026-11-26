@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "author" content = "Arshak Khoshnevis & Mobina Hejazi">
+        <meta name = "description" content = "Art Gallery">
+
+        <title>{{ _('Home') }}</title>
+
+        <link rel = "icon" href = "/static/logo.jpg" height = "200" width = "200" type = "image/x-icon">
+        <link rel = "stylesheet" href = "/static/Home.css" type = "text/css">
+        <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+
+        {% if dir == "rtl" %}
+            <style>
+                h1, p, h2, a {
+                    font-family: "Amiri", serif;
+                    font-weight: 400;
+                    font-style: normal;
+                }
+                h2{
+                    font-size: 1em;
+                    margin-top: -1em;
+                    font-weight: 800;  
+                }
+                p {
+                    margin-top: -1em;
+                }
+            </style>
+        {% endif %}
+
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <ul class="list">
+                    {% if 'username' not in session %}
+                        <li><a href = " {{ url_for('login') }}">{{ _('Sign In') }}</a></li>
+                        <li><a href = " {{ url_for('register') }}">{{ _('Sign Up') }}</a></li>
+                    {% else %}
+                        <li><a href = " {{ url_for('logout') }}">{{ _('Log Out') }}</a></li>
+                    {% endif %}
+                    <li><a href = " {{ url_for('explore') }}">{{ _('Explore') }}</a></li>
+                    {% if 'username' in session %}
+                        <li><a href = " {{ url_for('page', username = session['username']) }}">{{ _('Profile Page') }}</a></li>
+                    {% endif %}
+                </ul>
+                <div class = "lng"><a href = "{{ url_for('set_lang', current = get_locale(), page = 'home' )}}">{{ lng }}</a></div>
+            </nav>
+        </header>
+
+        <main>
+            <h1>{{ _('Art Gallery') }}</h1>
+            <h2>{{ _('By Arshak & Mobina') }}</h2>
+            
+            <p><br>{{ _('This is a social envirroment that') }}
+                <br>{{ _('let creative artists') }}
+                <br>{{ _('archieve and display their works of art') }} 
+                <br>{{ _('and let others to explore them!') }}</p>
+                <span class = "try"><a href = "{{ url_for('login') }}">{{ _('Try It Yourself!') }}</a></span>
+        </main>
+        
+    </body>
+
+</html>

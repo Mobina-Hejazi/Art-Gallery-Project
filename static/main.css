@@ -1,0 +1,542 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+
+.kalam-light {
+    font-family: "Kalam", cursive;
+    font-weight: 300;
+    font-style: normal;
+}
+  
+.kalam-regular {
+    font-family: "Kalam", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+  
+.kalam-bold {
+    font-family: "Kalam", cursive;
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+*{
+	margin:0;
+	padding:0;
+	overflow: hidden;
+}
+
+body{
+	background:url(/static/desk-2564.jpg);	
+	background-repeat: no-repeat;
+	background-size: 100% 140%;
+	color:#444;
+	font-size:12px;
+	color: #333;
+    font-family: "Kalam", cursive;
+}
+ 
+canvas {
+	margin-top: -100px;
+}
+canvas, #book_wrapper {
+    position:absolute;
+}
+ 
+.booklet           {
+	width:900px;
+	height:700px;
+	position:relative;
+	margin:0 auto 0px;
+	-moz-box-shadow:0px 0px 1px #fff;
+	-webkit-box-shadow:0px 0px 1px #fff;
+	box-shadow:0px 0px 1px #fff;
+	-moz-border-radius:10px;
+	-webkit-border-radius:10px;
+	border-radius:10px;
+}
+
+.booklet .b-wrap-left  {
+	background:#fff url(/static/left_bg.jpg) no-repeat top left;
+	-webkit-border-top-left-radius: 10px;
+	-webkit-border-bottom-left-radius: 10px;
+	-moz-border-radius-topleft:10px;
+	-moz-border-radius-bottomleft: 10px;
+	border-top-left-radius: 10px;
+	border-bottom-left-radius: 10px;
+}
+
+.booklet .b-wrap-right {
+	background:#efefef url(/static/right_bg.jpg) no-repeat top left;
+	-webkit-border-top-right-radius: 10px;
+	-webkit-border-bottom-right-radius: 10px;
+	-moz-border-radius-topright: 10px;
+	-moz-border-radius-bottomright: 10px;
+	border-top-right-radius: 10px;
+	border-bottom-right-radius: 10px;
+}
+
+.booklet .b-counter {
+	bottom:10px;
+	position:absolute;
+	display:block;
+	width:90%;
+	height:20px;
+	border-top:1px solid #ddd;
+	color:#222;
+	text-align:center;
+	font-size:12px;
+	padding:5px 0 0;
+	background:transparent;
+	-moz-box-shadow:0px -1px 1px #fff;
+	-webkit-box-shadow:0px -1px 1px #fff;
+	box-shadow:0px -1px 1px #fff;
+	opacity:0.8;
+}
+
+.book_wrapper{
+	margin:0 auto;
+	padding-top:50px;
+	width:905px;
+	height:540px;
+	position:relative;
+	background:transparent url(/static/bg.png) no-repeat 9px 27px;
+}
+
+.book_wrapper h1{
+	color:orange;
+	margin:5px 5px 5px 15px;
+	font-size:24px;
+	background:transparent url(/static/h1.png) no-repeat bottom left;
+	padding-bottom:7px;
+    text-transform: uppercase;
+    font-weight: normal;
+}
+
+.book_wrapper p{
+	font-size:15px;
+	margin:5px 5px 5px 15px;
+}
+
+.book_wrapper a.article,
+.book_wrapper a.demo{
+	background:transparent url(/static/circle.png) no-repeat 50% 0px;
+	display:block;
+	width:95px;
+	height:41px;
+	text-decoration:none;
+	outline:none;
+	font-size:16px;
+	color:#555;
+	float:left;
+	line-height:41px;
+	padding-left:47px;
+}
+
+.book_wrapper a.demo{
+	margin-left:50px;
+}
+
+.book_wrapper a.article:hover,
+.book_wrapper a.demo:hover{
+	background-position:50% -41px;
+	color:#13386a;
+}
+
+.book_wrapper img{
+	margin:10px 0px 5px 35px;
+	width:300px;
+	padding:4px;
+	border:1px solid #ddd;
+	-moz-box-shadow:1px 1px 1px #fff;
+	-webkit-box-shadow:1px 1px 1px #fff;
+	box-shadow:1px 1px 1px #fff;
+}
+
+.booklet .b-wrap-right img{
+	border:1px solid #E6E3C2;
+}
+
+a#next_page_button,
+a#prev_page_button{
+	display:none;
+	position:absolute;
+	width:41px;
+	height:40px;
+	cursor:pointer;
+	margin-top:-20px;
+	top:50%;
+	/* background:transparent url(/static/buttons.png) no-repeat 0px -40px; */
+}
+
+a#prev_page_button{
+	left:-30px;
+}
+
+a#next_page_button{
+	right:-30px;
+	background-position:-41px -40px;
+}
+
+a#next_page_button:hover{
+	background-position:-41px 0px;
+}
+
+a#prev_page_button:hover{
+	background-position:0px 0px;
+}
+ 
+
+/* /------------upload----------------/ */
+
+:root {
+	--blue: #919395;
+	--light-blue: #B6DBF6;
+	--dark-blue: #a4a6a9;
+	--grey: #f2f2f2;
+}
+
+
+.book_wrapper .b-load .container {
+	max-width: 200px;
+	width: 100%;
+	padding: 0;
+	border-radius: 30px;
+}
+
+#artName {
+	align-items: center;
+}
+
+.book_wrapper .b-load .img-area {
+	position: relative;
+	width: 100%;
+    max-width: 300px;
+    height: 100%;
+    height: 300px;
+	background: rgba(240, 227, 227, 0.813);
+	margin-bottom: 0;
+    margin-left: 3em;
+	margin-top: 10px;
+	border-radius: 15px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+.book_wrapper .b-load .img-area .icon {
+	font-size: 100px;
+}
+.book_wrapper .b-load .img-area h3 {
+	font-size: 20px;
+	font-weight: 500;
+	margin-bottom: 6px;
+}
+.book_wrapper .b-load .img-area p {
+	color: #999;
+}
+.book_wrapper .b-load .img-area p span {
+	font-weight: 600;
+}
+.book_wrapper .b-load .img-area img {
+	position: absolute;
+	margin: auto;
+	margin-top: -10px;
+	width: 100%;
+	height: 100%;
+	object-fit:fill;
+	object-position: center;
+	z-index: 100;
+}
+.book_wrapper .b-load .img-area::before {
+	content: attr(data-img);
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, .5);
+	color: #fff;
+	font-weight: 500;
+	text-align: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	pointer-events: none;
+	opacity: 0;
+	transition: all .3s ease;
+	z-index: 200;
+}
+.book_wrapper .b-load .img-area.active:hover::before {
+	opacity: 1;
+}
+.book_wrapper .b-load .select-image  {
+	display: block;
+	width: 100%;
+	height: 80%;
+	padding: 16px 0;
+	border-radius: 15px;
+	background: rgb(84,199,255);
+    background: linear-gradient(90deg, rgba(84,199,255,1) 0%, rgba(255,45,45,1) 50%, rgba(252,176,69,1) 100%);
+	color: #fff;
+	font-weight: 500;
+	font-size: 16px;
+	border: none;
+	cursor: pointer;
+	transition: all .3s ease;
+	margin-top: 2em;
+}
+.book_wrapper .b-load .select-image:hover {
+	background: linear-gradient(90deg, rgba(84,199,255,0.6) 0%, rgba(255,45,45,0.6) 50%, rgba(252,176,69,0.6) 100%);
+}
+
+.book_wrapper .b-load .submit  {
+	display: block;
+	width: 15%;
+	height: 30px;
+	padding-top: 1.5px;
+	border-radius: 5px;
+	background:   linear-gradient(90deg, rgba(255,45,45,1) 50%, rgba(252,176,69,1) 100%);
+	color: #fff;
+	font-weight: 500;
+	font-size: 2em;
+	border: none;
+	cursor: pointer;
+	transition: all .3s ease;
+	align-items:end ;
+	float: right;
+	margin-right: 1.2rem;
+	margin-top: 0px;
+	position: relative;
+}
+
+
+.book_wrapper .b-load .edit  {
+	display: block;
+	width: 15%;
+	height: 30px;
+	padding-top: 1.5px;
+	border-radius: 5px;
+	background: linear-gradient(90deg, rgba(84,199,255,1) 50%, rgba(255,45,45,1) 100%);
+	color: #fff;
+	font-weight: 500;
+	font-size: 2em;
+	border: none;
+	cursor: pointer;
+	transition: all .3s ease;
+	align-items:end ;
+	float: left;
+	margin-left: 1rem;
+	margin-top: 0px;
+	position: relative;
+}
+
+.artName {
+	color: white;
+	font-size: 2em;
+	margin-top: 18rem;
+	margin-left: 1em;
+	text-align: center;
+	z-index: 0;
+	position: absolute;
+}
+
+.pic-container{
+    position: absolute;
+    top: 22px;
+	right: 2.5rem;
+    width: 20rem;
+    height: 21rem;
+    background: rgb(41, 41, 41);
+    z-index:1;
+    
+}
+.pic{
+  position: absolute;
+    top: 1rem;
+    right: 2rem;
+    width: 16rem;
+    height: 16rem;
+    background: rgb(233, 228, 228);
+}
+
+.pic img{
+	position: absolute;
+	  width: 256px;
+	  height: 256px;
+	  background: rgb(233, 228, 228);
+      margin: 0;
+	  padding: 0;
+  }
+.tape {
+    position: absolute;
+    top: 4px;
+    left: calc(50% - 2.5rem);
+    width: 6rem;
+    height: 2rem;
+    z-index:1;
+    backdrop-filter:blur(2px);
+    background: rgb(222, 203, 150);
+    clip-path: polygon(100% 0, 51% 0, 0 1%, 10% 9%, 0 10%, 10% 15%, 0 20%, 11% 25%, 0 30%, 14% 33%, 0 40%, 10% 45%, 0 50%, 11% 55%, 0 60%, 15% 66%, 0 70%, 26% 76%, 0 80%, 26% 86%, 100% 78%, 84% 71%, 100% 65%, 79% 60%, 100% 53%, 88% 50%, 100% 42%, 83% 39%, 100% 32%, 89% 28%, 100% 21%, 84% 18%, 100% 11%, 83% 7%);
+}
+
+.caption {
+	margin-top: 23rem;
+}
+
+/* ---textarea--- */
+input,
+textarea {
+  background: rgba(228, 225, 225, 0.813);
+  border: 1px solid rgb(74, 74, 74);
+  border-radius: 5px;
+  outline: 0;
+  cursor: text;
+  margin-top: -2em;
+  margin-left: 0;
+  padding-left: 3px;
+}
+textarea {
+  resize: none;
+  margin-top: 0.5em;
+}
+
+
+/* ---comment--- */
+
+.book_wrapper .b-load .commentSection .addText {
+	color: rgba(0, 0, 0, 0.856);
+	padding: 0;
+	margin: 0;
+	border-radius: 10px;
+	margin-left: -2px;
+
+}
+
+.book_wrapper .b-load .commentSection .addText textarea {
+	color: rgb(255, 255, 255);
+	background-color: #7e7c7cb6;
+	padding: 5px;
+	margin:0;
+	margin-bottom: 0;
+	border: 4px rgb(45, 45, 45) solid;
+	border-radius: 8px;
+	resize: none;
+	position: relative;
+	margin-top: 6px;
+	margin-left: 6px;
+}
+
+.book_wrapper .b-load .commentSection button  {
+	cursor: pointer;
+	width: 97% ;
+	font-size: 1.5em;
+	padding-top: 0;
+	border: solid black;
+	background: #7e7c7cb6;
+	color: #ffffff;
+	margin-top: -4px;
+	border-radius: 0 0px 10px 10px;
+	margin-bottom: 10px;
+}
+
+.book_wrapper .b-load .commentSection .addText ::placeholder {
+	color: rgb(255, 255, 255);
+	text-align: center;
+	line-height: 1.5em;
+	font-size: 2em;
+}
+
+.book_wrapper .b-load .commentSection .commentBox {
+	background-color: #e2dfdb;
+	border: 2px solid;
+	height: 5rem;
+	border-radius: 8px;
+	margin-top: 1em;
+	resize: vertical;
+	height: fit-content;
+}
+
+.book_wrapper .b-load .commentSection .commentBox img{
+	border-radius: 50%;
+	height: 3em;
+	width: 3em;
+	padding: 0;
+	margin-left: 5px;
+	border:2px #222 solid;
+	margin-top: 4px;
+}
+
+.book_wrapper .b-load .commentSection .commentBox h3{
+	padding: 0;
+	margin-left: 55px;
+	margin-top: -3em;
+	font-size: larger;
+}
+
+.book_wrapper .b-load .commentSection .commentBox p{
+	padding: 0;
+	margin-left: 55px;
+	margin-top: 0;
+}
+
+.book_wrapper .b-load .commentSection .scroll{
+	overflow-y: auto;
+    overflow-x: hidden;
+	height: 500px;
+}
+
+.book_wrapper .b-load .container .inp {
+	margin-bottom: -2em;
+	text-align: center;
+}
+
+.tmp {
+	background-color: transparent;
+	height: 5rem;
+	border-radius: 8px;
+	resize: vertical;
+	margin : 4em;
+}
+
+
+nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	padding: 16px 20px 20px 20px;
+	display: inline-block;
+	align-items: end;
+	transition: 0.3s ease-out;
+	backdrop-filter: blur(8px) brightness(1.2);
+	-webkit-backdrop-filter: blur(4px) brightness(1.2);
+	text-shadow: 0 0 5px rgba(0,0,0,0.5);
+	color: rgb(0, 0, 0);
+	font-size: 22px;
+}
+
+nav.is-hidden {
+	transform: translateY(-100%);
+  }
+  a {
+	color: inherit;
+	text-decoration: none;
+  }
+  .list {
+	list-style-type: none;
+	text-align: center;
+	display: none;
+	float: right;
+	margin-right: 2em;
+	@media (min-width: 640px) {
+	  display: flex;
+	}
+	li {
+	  margin-left: 40px;
+	}
+  }
+
+.book_wrapper .b-load .pop img {
+	height: 0;
+	width: 0;
+}

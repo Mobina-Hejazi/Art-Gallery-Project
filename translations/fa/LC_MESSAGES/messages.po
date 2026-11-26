@@ -1,0 +1,178 @@
+# Persian translations for PROJECT.
+# Copyright (C) 2024 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-08-31 03:06+0330\n"
+"PO-Revision-Date: 2024-08-30 11:40+0330\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fa\n"
+"Language-Team: fa <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: main.py:59 templates/Home.html:8 templates/login.html:25
+#: templates/register.html:26
+msgid "Home"
+msgstr "خانه"
+
+#: main.py:60 templates/Home.html:36 templates/explore.html:9
+#: templates/login.html:30 templates/register.html:31
+msgid "Explore"
+msgstr "اکسپلور"
+
+#: main.py:61 templates/Home.html:38 templates/login.html:32
+#: templates/register.html:33
+msgid "Profile Page"
+msgstr "پروفایل شخصی"
+
+#: main.py:62 main.py:207 templates/Home.html:46
+msgid "Art Gallery"
+msgstr "گالری هنر"
+
+#: main.py:63 templates/Home.html:47
+msgid "By Arshak & Mobina"
+msgstr "ارائه شده توسط مبینا و ارشاک"
+
+#: main.py:64 templates/Home.html:49
+msgid "This is a social envirroment that"
+msgstr "اینجا یک فضای اجتماعی است که"
+
+#: main.py:65 templates/Home.html:50
+msgid "let creative artists"
+msgstr "در آن هنرمندان خلاق میتوانند"
+
+#: main.py:66
+msgid "archieve  and display their works of art"
+msgstr ".آرشیوی از آثار خود را برای دیگران به نمایش بگذارند"
+
+#: main.py:67 templates/Home.html:52
+msgid "and let others to explore them!"
+msgstr " "
+
+#: main.py:68 templates/Home.html:53
+msgid "Try It Yourself!"
+msgstr "!همین حالا شروع کنید"
+
+#: main.py:69 templates/Home.html:34 templates/login.html:28
+#: templates/register.html:29
+msgid "Log Out"
+msgstr "خروج"
+
+#: main.py:100 templates/login.html:9 templates/login.html:70
+msgid "Login"
+msgstr "وارد شوید"
+
+#: main.py:101 templates/Home.html:31 templates/login.html:42
+#: templates/register.html:27
+msgid "Sign In"
+msgstr "ورود"
+
+#: main.py:102 templates/login.html:45 templates/register.html:46
+msgid "Enter your username"
+msgstr "نام کاربری"
+
+#: main.py:103 templates/login.html:51 templates/register.html:52
+msgid "Enter your password"
+msgstr "رمز عبور"
+
+#: main.py:104 templates/login.html:72
+msgid "Don't have an account yet?"
+msgstr "هنوز ثبت نام نکرده اید؟"
+
+#: main.py:105
+msgid "Logged in Successfully"
+msgstr "با موفقیت وارد شدید"
+
+#: main.py:106
+msgid "Wrong username or password."
+msgstr "نام کاربری یا رمز عبور نامعتبر است"
+
+#: main.py:107
+msgid "No such username was found"
+msgstr "کاربری با این نام یافت نشد"
+
+#: main.py:150 templates/register.html:9 templates/register.html:78
+msgid "Register"
+msgstr "ثبت نام"
+
+#: main.py:151 templates/Home.html:32 templates/login.html:26
+#: templates/register.html:43
+msgid "Sign Up"
+msgstr "ثبت نام"
+
+#: main.py:152 templates/register.html:59
+msgid "Confirm your password"
+msgstr " رمز عبور را تایید کنید"
+
+#: main.py:153
+msgid "This username already exist!"
+msgstr "!شخصی با این نام کاربری وجود دارد"
+
+#: main.py:154
+msgid "your password isn't same with confirmation password"
+msgstr "!رمز عبور با تکرار آن یکی نیست"
+
+#: main.py:155
+msgid "Registered Successfully"
+msgstr ".با موفقیت ثبت نام شدید"
+
+#: main.py:208 templates/main.html:92
+msgid "Upload Your Work Of Art"
+msgstr ".اثر هنری خود را آپلود کنید"
+
+#: main.py:209 templates/main.html:94
+msgid "name of art"
+msgstr "نام اثر"
+
+#: main.py:210 templates/main.html:95
+msgid "Write your caption..."
+msgstr "کپشن خود را بنویسید"
+
+#: main.py:211
+msgid "You didn't comment anything!"
+msgstr ".کامنتی وارد نشده"
+
+#: main.py:212
+msgid "Your comment Uploaded Successfully."
+msgstr "کامنت ثبت شد"
+
+#: main.py:213
+msgid "Nothing uploaded!"
+msgstr ".هیچ فایلی آپلود نشده"
+
+#: main.py:214
+msgid "This Content already exist, either in your account or someone else's."
+msgstr ".این محتوا قبلا بارگذاری شده"
+
+#: main.py:215
+msgid "Uploaded successfully."
+msgstr ".فایل با موفقیت آپلود شد"
+
+#: main.py:216 templates/main.html:9
+msgid "Your Page"
+msgstr "پیج شما"
+
+#: main.py:217 templates/main.html:63
+msgid "Add New Comment."
+msgstr "میتوانید در این قسمت کامنت بذارید"
+
+#: main.py:218 templates/main.html:64
+msgid "Send"
+msgstr "ارسال"
+
+#: main.py:219
+msgid "You have to login first in order to comment!"
+msgstr "ابتدا باید وارد اکانت خود شوید تا بتوانید کامنت بگذارید"
+
+#: templates/Home.html:51
+msgid "archieve and display their works of art"
+msgstr "آرشیوی از آثار خود را به نمایش بگذارند"
+
