@@ -1,5 +1,9 @@
 # Art Gallery 🎨
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0-000000?logo=flask&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-English%20%7C%20فارسی-orange)
+
 A bilingual (Persian and English) art gallery social network built with Flask. Users share their artwork, browse other people's work and comment on posts, all inside a gallery designed to look like a personal diary.
 
 We built this project mainly to learn Flask backend development from the ground up.
